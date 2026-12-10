@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 import { build } from 'vite';
 import { loadConfig, applyTheme } from '../src/config.js';
 import { mockContent, mockCodeContent } from '../src/content.js';
@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe('public/config.yaml', () => {
   it('parses and has the fields the app reads', () => {
-    const cfg = yaml.load(read('public/config.yaml'));
+    const cfg = load(read('public/config.yaml'));
     expect(cfg.app.name).toBe('PROMPT');
     expect(cfg.theme.colors.primary).toMatch(/^#[0-9a-f]{6}$/i);
     expect(cfg.theme.colors.background_dark).toMatch(/^#[0-9a-f]{6}$/i);

@@ -1,10 +1,10 @@
-import yaml from 'js-yaml';
+import { load } from 'js-yaml';
 
 export async function loadConfig() {
     try {
         const response = await fetch(`${import.meta.env.BASE_URL}config.yaml`);
         const text = await response.text();
-        const config = yaml.load(text);
+        const config = load(text);
         return config;
     } catch (e) {
         console.error("Failed to load config:", e);
